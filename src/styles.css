@@ -1,1 +1,33 @@
-/* You can add global styles to this file, and also import other style files */
+@import "tailwindcss";
+@import "preline/variants.css";
+@source "../node_modules/preline/dist/*.js";
+/* @reference "tailwindcss"; */
+/* @import "./themes/theme.css"; */
+
+@font-face{
+    font-family: 'GiloxLight';
+    src: url(./assets/fonts/GiloxLight-MAxDv.otf) format('truetype');
+}
+@font-face{
+    font-family: 'tech-font';
+    src: url(./assets/fonts/PixelatedEleganceRegular-ovawB.ttf) format('truetype');
+}
+
+*{
+    font-family: 'GiloxLight';
+    /* color: #1F1F1F; */
+}
+
+.text-violet{
+    color: #5109EE !important;
+}
+
+.tech-font{
+    font-family: 'tech-font' !important;
+}
+
+@layer components {
+    .nav-button {
+        @apply text-3xl font-bold px-4 py-2 rounded-4xl w-fit h-fit
+    }
+}

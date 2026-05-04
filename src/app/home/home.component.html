@@ -1,0 +1,13 @@
+<div #dotsBanner class="z-0">
+    <canvas #dots class="z-0 w-[100vw] h-[100vh] transition-opacity duration-2000 ease-in-out" [class.opacity-0]="!isVisible" [class.opacity-100]="isVisible"></canvas>
+    
+    <div class="absolute flex top-[50%] left-[50%] -translate-[50%] text-5xl transition-all duration-1500 ease-out">
+        <span>Hi,&nbsp;</span>
+        <span class="relative text-[#5109EE] overflow-hidden flex transition-all duration-2500 ease-out"
+        [class.max-w-[0%]]="!showName()"
+        [class.max-w-[100%]]="showName()">
+                {{ name }}
+        </span>
+        <span>!!</span>
+    </div>
+</div>

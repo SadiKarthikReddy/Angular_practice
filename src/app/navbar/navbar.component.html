@@ -1,0 +1,33 @@
+<button (click)="openNavbar()" [class.bg-[#ff00002e]]="view" class="absolute right-0 m-10 p-2 bg-[#5109EE]/20 backdrop-blur-[5px] rounded-full z-50">
+    @if (navBar) {
+        <svg class="w-8 text-[#8e0000]" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16">
+            <path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z"/>
+        </svg>
+    } @else {
+        <svg class="w-8 text-[#5109EE]" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16">
+            <path fill-rule="evenodd" d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5"/>
+        </svg>
+    }
+</button>
+
+<div class="z-49 min-h-full min-w-full fixed bg-[#220462]/10 backdrop-blur-[10px] top-0 py-20 px-10 transition-all duration-500 ease-in-out"
+    [class.translate-y-0]="view" [class.opacity-100]="view" [class.-translate-y-full]="!view" [class.opacity-0]="!view">
+
+    <div class="flex flex-col flex-wrap gap-5 w-fit h-fit">
+
+        <button routerLink="/" class="nav-button">
+            Home
+        </button>
+    
+        <button routerLink="/" class="nav-button">
+            Practice-1
+        </button>
+    
+    </div>
+
+    <div class="absolute bottom-6 right-6 flex flex-col gap-3">
+        <button (click)="changeName()" class="text-2xl text-[#5109EE] bg-[#5109EE2e] px-4 py-2 rounded-4xl">Change name</button>
+        <button (click)="deleteName()" class="text-2xl text-[#8e0000] bg-[#ff00002e] px-4 py-2 rounded-4xl">Delete name</button>
+    </div>
+
+</div>
