@@ -19,8 +19,7 @@ export class AppComponent implements OnInit {
 
     ngOnInit(): void {
         this.titleService.setTitle('Meow Practice');
-
-
+        
         if(localStorage.getItem('name')==null){
             setTimeout(()=>{
                 const popup = document.querySelector('#hs-scale-animation-modal') as HTMLElement;

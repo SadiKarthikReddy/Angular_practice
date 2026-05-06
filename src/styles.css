@@ -31,3 +31,53 @@
         @apply text-3xl font-bold px-4 py-2 rounded-4xl w-fit h-fit
     }
 }
+
+/* body::-webkit-scrollbar {
+    width: 8px; 
+} */
+
+/* body::-webkit-scrollbar-track {
+    background: transparent; 
+} */
+
+/* 2. HIDDEN STATE: Thumb is transparent by default */
+/* body::-webkit-scrollbar-thumb {
+    background-color: #5109EE; 
+    border-radius: 8px;
+} */
+
+/* 3. VISIBLE STATE: When our TS adds the 'is-scrolling' class to the body */
+/* body.is-scrolling::-webkit-scrollbar-thumb {
+    background-color: #5109EE; 
+} */
+
+/* 4. BONUS: Darken if they grab it */
+/* body::-webkit-scrollbar-thumb:hover {
+    background-color: #5109EE;
+} */
+
+/* cascade-reveal text animation styles */
+/* The parent container */
+.cascade-host {
+    display: inline-block;
+    word-break: keep-all; 
+}
+
+/* The individual split words */
+.cascade-host .cascade-word {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(20px); /* The initial lift position */
+    
+    /* The premium high-end easing function */
+    transition: opacity 0.8s cubic-bezier(0.23, 1, 0.32, 1),
+                transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+
+    will-change: transform, opacity;
+}
+
+/* The active state when the directive adds the 'in-view' class */
+.cascade-host.in-view .cascade-word {
+    opacity: 1;
+    transform: translateY(0);
+}

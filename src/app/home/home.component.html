@@ -1,13 +1,25 @@
-<div #dotsBanner class="z-0">
-    <canvas #dots class="z-0 w-[100vw] h-[100vh] transition-opacity duration-2000 ease-in-out" [class.opacity-0]="!isVisible" [class.opacity-100]="isVisible"></canvas>
+<div #dotsBanner class="z-0 relative">
+    <canvas #dots class="z-0 w-full h-[100vh] transition-opacity duration-2000 ease-in-out" [class.opacity-0]="!isVisible" [class.opacity-100]="isVisible"></canvas>
     
     <div class="absolute flex top-[50%] left-[50%] -translate-[50%] text-5xl transition-all duration-1500 ease-out">
         <span>Hi,&nbsp;</span>
-        <span class="relative text-[#5109EE] overflow-hidden flex transition-all duration-2500 ease-out"
+        <span class="relative text-[#5109EE] overflow-hidden whitespace-nowrap transition-all duration-2500 ease-out"
         [class.max-w-[0%]]="!showName()"
         [class.max-w-[100%]]="showName()">
                 {{ name }}
         </span>
         <span>!!</span>
     </div>
+
+    <button class="absolute top-9/10 left-1/2 translate-[50%] rounded-full p-2 bg-[#5109EE]/20 hover:text-[#5109EE] hover:bg-transparent outline-1 outline-[#5109EE]/20 backdrop-blur-[5px] shadow-2xs transition-all duration-200 ease-in">
+        <svg class="w-6" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16">
+            <path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708"/>
+        </svg>
+    </button>
+
+</div>
+
+<div class="p-10 bg-amber-500">
+
+    <div appCascadeReveal class="text-4xl">ewjnuye jniec ernercfie re fireiuernewr  e 3ifiri unaiua naeriug ierdgn rdieu ewjnuye jniec ernercfie re fireiuernewr  e 3ifiri unaiua naeriug ierdgn rdieu ewjnuye jniec ernercfie re fireiuernewr  e 3ifiri unaiua naeriug ierdgn rdieu ewjnuye jniec ernercfie re fireiuernewr  e 3ifiri unaiua naeriug ierdgn rdieu ewjnuye jniec ernercfie re fireiuernewr  e 3ifiri unaiua naeriug ierdgn rdieu </div>
 </div>

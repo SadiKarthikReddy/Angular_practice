@@ -1,10 +1,10 @@
-<button (click)="openNavbar()" [class.bg-[#ff00002e]]="view" class="absolute right-0 m-10 p-2 bg-[#5109EE]/20 backdrop-blur-[5px] rounded-full z-50">
+<button (click)="openNavbar()" [class.bg-[#ff00002e]]="view" class="fixed right-0 m-10 p-2 bg-[#5109EE]/20 backdrop-blur-[5px] rounded-full z-50">
     @if (navBar) {
         <svg class="w-8 text-[#8e0000]" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16">
             <path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z"/>
         </svg>
     } @else {
-        <svg class="w-8 text-[#5109EE]" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16">
+        <svg class="w-8" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16">
             <path fill-rule="evenodd" d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5"/>
         </svg>
     }
@@ -18,11 +18,15 @@
         <button routerLink="/" class="nav-button">
             Home
         </button>
-    
-        <button routerLink="/" class="nav-button">
+        
+        <button routerLink="/practice-1" class="nav-button">
             Practice-1
         </button>
-    
+        
+        <button routerLink="/practice-2" class="nav-button">
+            Practice-2
+        </button>
+        
     </div>
 
     <div class="absolute bottom-6 right-6 flex flex-col gap-3">

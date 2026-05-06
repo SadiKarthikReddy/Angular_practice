@@ -1,6 +1,6 @@
-import { Component, Signal, signal } from '@angular/core';
+import { Component, inject, Signal, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterLink } from "@angular/router";
+import { Router, RouterLink } from "@angular/router";
 
 @Component({
     selector: 'app-navbar',
@@ -10,6 +10,8 @@ import { RouterLink } from "@angular/router";
 })
 export class NavbarComponent {
     
+    router = inject(Router);
+
     navBar:boolean = false;
     view:boolean = false;
 
@@ -22,6 +24,7 @@ export class NavbarComponent {
         const popup = document.querySelector('#hs-scale-animation-modal') as HTMLElement;
         if (popup && typeof window !== 'undefined' && (window as any).HSOverlay) (window as any).HSOverlay.open(popup);
         this.openNavbar();
+        this.router.navigateByUrl('/',{skipLocationChange:true}).then(()=>{this.router.navigate([this.router.url])});
     }
 
     deleteName(){

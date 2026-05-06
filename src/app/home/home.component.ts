@@ -1,5 +1,6 @@
 import { AfterViewInit, Component, ElementRef, HostListener, input, NgZone, OnInit, signal, ViewChild, viewChild } from '@angular/core';
 import { CommonName } from '../services/common.service';
+import { CascadeRevealDirective } from '../cascade-reveal.directive';
 
 interface Dot {
   x: number;
@@ -12,7 +13,7 @@ interface Dot {
 
 @Component({
     selector: 'app-home',
-    imports: [],
+    imports: [CascadeRevealDirective],
     templateUrl: './home.component.html',
     styleUrl: './home.component.css'
 })
