@@ -32,6 +32,74 @@
     }
 }
 
+/* position-aware-button */
+@layer components {
+    .position-aware-button {
+        @apply relative inline-flex items-center justify-center bg-transparent border-2 overflow-hidden z-10 transition-colors;
+        transition: color 300ms ease-in-out, background-color 300ms ease-in-out;
+    }
+
+    /* We now use a pseudo-element (::before) instead of a span */
+    .position-aware-button::before {
+        content: ""; /* Required for pseudo-elements to render */
+        @apply absolute block w-0 pt-0 rounded-full -z-10 pointer-events-none;       
+        /* Map the position to the CSS variables passed from Angular */
+        left: var(--x, 50%);
+        top: var(--y, 50%);
+        transform: translate(-50%, -50%);
+        transition: width 300ms ease-in-out, padding-top 300ms ease-in-out;
+    }
+
+    .position-aware-button:hover::before {
+        @apply w-[225%] pt-[225%];
+    }
+}
+
+html, body {
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE and Edge */
+}
+
+html::-webkit-scrollbar, 
+body::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+}
+
+/* --- 2. The Custom Interactive Scrollbar --- */
+.global-floating-thumb {
+    position: fixed;       /* Keeps it floating on top of your app */
+    right: 4px;            /* Hugs the right side of the screen */
+    width: 8px;            /* Wide enough to easily click */
+    background-color: rgba(100, 100, 100, 0.4); 
+    border-radius: 10px;
+    
+    /* Smooth transitions for fading and hovering */
+    opacity: 0; 
+    transition: opacity 0.3s ease-in-out, background-color 0.2s;
+    
+    /* High z-index so it sits above headers, modals, etc. */
+    z-index: 9999; 
+    cursor: grab; /* Tells the user they can drag it */
+}
+
+/* Hover state when mouse is over it */
+.global-floating-thumb:hover {
+    background-color: rgba(100, 100, 100, 0.7);
+}
+
+/* Active state (Applied by Angular when you are dragging it) */
+.global-floating-thumb.is-active {
+    opacity: 1 !important; /* Force it to stay visible */
+    background-color: rgba(100, 100, 100, 0.9);
+    cursor: grabbing; /* Closed hand cursor */
+}
+
+/* Prevents text highlighting across the whole app while dragging */
+body.is-dragging-scrollbar {
+    user-select: none;
+    -webkit-user-select: none;
+}
+
 /* body::-webkit-scrollbar {
     width: 8px; 
 } */

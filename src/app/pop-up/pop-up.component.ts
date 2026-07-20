@@ -1,6 +1,5 @@
 import { Component, ElementRef, inject, ViewChild, viewChild } from '@angular/core';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators, FormControl } from '@angular/forms';
-import { CommonName } from '../services/common.service';
 
 @Component({
     selector: 'app-pop-up',
@@ -8,6 +7,7 @@ import { CommonName } from '../services/common.service';
     templateUrl: './pop-up.component.html',
     styleUrl: './pop-up.component.css'
 })
+
 export class PopUpComponent {
 
     private fb = inject(FormBuilder);

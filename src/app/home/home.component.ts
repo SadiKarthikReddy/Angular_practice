@@ -1,25 +1,28 @@
-import { AfterViewInit, Component, ElementRef, HostListener, input, NgZone, OnInit, signal, ViewChild, viewChild } from '@angular/core';
-import { CommonName } from '../services/common.service';
+import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, HostListener, input, NgZone, OnInit, signal, ViewChild, viewChild } from '@angular/core';
+import { PositionAwareButtonDirective } from '../directives/position-aware-button.directive';
 import { CascadeRevealDirective } from '../cascade-reveal.directive';
+import { HexagonalCiperMatrixComponent } from '../animations/hexagonal-ciper-matrix/hexagonal-ciper-matrix.component';
+import { OrbitalClusterComponent } from '../animations/orbital-cluster/orbital-cluster.component';
 
 interface Dot {
-  x: number;
-  y: number;
-  size: number;
-  color: string;
-  vx: number;
-  vy: number;
+    x: number;
+    y: number;
+    size: number;
+    color: string;
+    vx: number;
+    vy: number;
 }
 
 @Component({
     selector: 'app-home',
-    imports: [CascadeRevealDirective],
+    imports: [CascadeRevealDirective, PositionAwareButtonDirective, HexagonalCiperMatrixComponent, OrbitalClusterComponent],
+    changeDetection: ChangeDetectionStrategy.OnPush,
     templateUrl: './home.component.html',
     styleUrl: './home.component.css'
 })
 export class HomeComponent implements OnInit, AfterViewInit {
 
-    constructor(private ngZone: NgZone) {}
+    constructor(private ngZone: NgZone) { }
 
     name = localStorage.getItem('name') || 'Guest';
     showName = signal(false);
@@ -36,12 +39,12 @@ export class HomeComponent implements OnInit, AfterViewInit {
     public isVisible = false;
 
     private ctx!: CanvasRenderingContext2D;
-    private dotsArray: Dot[] = []; 
-    
+    private dotsArray: Dot[] = [];
+
     private mouseCoords: { x: number | null, y: number | null } = { x: null, y: null };
 
     private colors = [
-        '#5109EE', '#3D07B2', '#3D07B2', '#14023B', 
+        '#5109EE', '#3D07B2', '#3D07B2', '#14023B',
         '#7A40F1', '#A378F5', '#CCB0F8', '#0933EE', '#A009EE'
     ];
 
@@ -53,7 +56,7 @@ export class HomeComponent implements OnInit, AfterViewInit {
 
         const canvas = this.canvasAnimation.nativeElement;
         const banner = this.dotsBlock.nativeElement;
-        
+
         const context = canvas.getContext('2d');
         if (!context) return;
         this.ctx = context;
@@ -96,8 +99,8 @@ export class HomeComponent implements OnInit, AfterViewInit {
 
     private createDots(): void {
         const canvas = this.canvasAnimation.nativeElement;
-        this.dotsArray = []; 
-        
+        this.dotsArray = [];
+
         for (let index = 0; index < 35; index++) {
             this.dotsArray.push({
                 x: Math.floor(Math.random() * canvas.width),
@@ -117,28 +120,28 @@ export class HomeComponent implements OnInit, AfterViewInit {
         this.ctx.clearRect(0, 0, canvas.width, canvas.height);
 
         this.dotsArray.forEach(dot => {
-        
-        dot.x += dot.vx;
-        dot.y += dot.vy;
 
-        if (dot.x <= 0 || dot.x >= canvas.width) dot.vx *= -1;
-        if (dot.y <= 0 || dot.y >= canvas.height) dot.vy *= -1;
+            dot.x += dot.vx;
+            dot.y += dot.vy;
 
-        this.ctx.fillStyle = dot.color;
-        this.ctx.beginPath();
-        this.ctx.arc(dot.x, dot.y, dot.size, 0, Math.PI * 2);
-        this.ctx.fill();
+            if (dot.x <= 0 || dot.x >= canvas.width) dot.vx *= -1;
+            if (dot.y <= 0 || dot.y >= canvas.height) dot.vy *= -1;
 
-        if (this.mouseCoords.x !== null && this.mouseCoords.y !== null) {
-            const distance = Math.sqrt((this.mouseCoords.x - dot.x) ** 2 + (this.mouseCoords.y - dot.y) ** 2);
-            
-            if (distance < 280) {
-                this.ctx.strokeStyle = dot.color;
-                this.ctx.lineWidth = 1;
-                this.ctx.beginPath();
-                this.ctx.moveTo(dot.x, dot.y);
-                this.ctx.lineTo(this.mouseCoords.x, this.mouseCoords.y);
-                this.ctx.stroke();
+            this.ctx.fillStyle = dot.color;
+            this.ctx.beginPath();
+            this.ctx.arc(dot.x, dot.y, dot.size, 0, Math.PI * 2);
+            this.ctx.fill();
+
+            if (this.mouseCoords.x !== null && this.mouseCoords.y !== null) {
+                const distance = Math.sqrt((this.mouseCoords.x - dot.x) ** 2 + (this.mouseCoords.y - dot.y) ** 2);
+
+                if (distance < 280) {
+                    this.ctx.strokeStyle = dot.color;
+                    this.ctx.lineWidth = 1;
+                    this.ctx.beginPath();
+                    this.ctx.moveTo(dot.x, dot.y);
+                    this.ctx.lineTo(this.mouseCoords.x, this.mouseCoords.y);
+                    this.ctx.stroke();
                 }
             }
         });
